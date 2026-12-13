@@ -40,5 +40,7 @@ step by hand is a job nobody wins twice.
 | cross-cutting | `/redact` | masked data and a record of what was masked |
 
 The MODEL phase's command is `/curate`, not `/model`: `/model` is Claude Code's model picker, and a
-command in `.claude/commands/` replaces a built-in of the same name in a local session. Before
-naming a command after its phase, check the name against the tool's own command list.
+command in `.claude/commands/` replaces a built-in of the same name in a local session.
+`scripts/validate_commands.py` now refuses any name in `scripts/lib/builtin_commands.py`, a dated
+snapshot of Claude Code's command reference. A name missing from the snapshot is not proof that it
+is free, and only Claude Code's list is covered, so check the reference when you add a command.

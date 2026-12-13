@@ -6,7 +6,9 @@ import pytest
 
 import validate_commands
 from conftest import COMMAND_TOML, write
+from lib.builtin_commands import CLAUDE_CODE_COMMANDS
 from lib.repo import Layout
+from lib.skill_lint import NAME_RE
 
 
 def rules(layout: Layout) -> dict[str, str]:
@@ -110,3 +112,31 @@ def test_a_claude_copy_with_frontmatter_the_source_does_not_generate_is_refused(
     )
 
     assert rules(repo) == {"command/copy-extra-frontmatter": "error"}
+
+
+def test_a_command_named_like_a_built_in_is_refused(repo: Layout) -> None:
+    """`/model` is Claude Code's model picker, and a command of that name replaced it.
+
+    The copies are in parity and the skill reference is valid, so the name is the only finding.
+    """
+    write(repo.commands / "model.toml", COMMAND_TOML)
+    write(repo.gemini_commands / "model.toml", COMMAND_TOML)
+    write(
+        repo.claude_commands / "model.md",
+        "---\ndescription: Profile a dataset before cleaning or charting it.\n---\n\n"
+        "Invoke the `etl-before-dashboard` skill and write `docs/data/profile.md`.\n",
+    )
+
+    found = validate_commands.validate(repo).findings
+
+    assert [(f.rule, f.severity.value) for f in found] == [("command/reserved-name", "error")]
+    assert "'model'" in found[0].message
+    assert found[0].path == repo.commands / "model.toml"
+
+
+def test_the_built_in_names_are_well_formed_and_the_pack_names_are_free() -> None:
+    """A mangled snapshot would silently stop refusing, so check its shape and one known pair."""
+    assert all(NAME_RE.match(name) for name in CLAUDE_CODE_COMMANDS)
+    assert "model" in CLAUDE_CODE_COMMANDS
+    pack_names = {"profile", "clean", "curate", "query", "chart", "dashboard", "insight"}
+    assert not pack_names & CLAUDE_CODE_COMMANDS
