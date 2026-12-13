@@ -69,6 +69,13 @@ maintainer cannot approve their own pull request, and the code owner merging is 
 Release tags (`v*` and `lakehouse-agent-skills--v*`) cannot be moved or deleted, and a published
 release cannot be changed.
 
+The `Vendor neutrality` check runs on `pull_request_target`, an event GitHub blocks by default in
+public repositories, and it is a required check, so while the event is blocked the check cannot
+start and no pull request can merge. A repository Actions policy, "Allow pull_request_target for
+Vendor neutrality only", allows that event, `push` and `workflow_dispatch` for
+`.github/workflows/vendor-neutrality.yml` and for no other workflow. It is a setting and not a
+file, so it is not in the tree: if the check stops starting, look there first.
+
 ## Proposing a new skill
 
 Before writing anything:
