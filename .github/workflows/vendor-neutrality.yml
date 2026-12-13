@@ -53,6 +53,14 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
           path: pr
+          # actions/checkout refuses to fetch a fork's pull request head under this trigger unless
+          # it is told the risk was weighed (https://gh.io/securely-using-pull_request_target).
+          # It was, and the answer is the one in the comment above: pr/ is read as text and nothing
+          # in it runs. Without this, a pull request from a fork cannot reach the scan, so it could
+          # never pass the required check. A pull request from a branch of this repository does not
+          # need it. zizmor flags the input by design, which is why the suppression sits on this
+          # line and nowhere else. A step that runs something out of pr/ makes both wrong.
+          allow-unsafe-pr-checkout: true  # zizmor: ignore[unsafe-checkout]
 
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
