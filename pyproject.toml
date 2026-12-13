@@ -30,14 +30,19 @@ fixtures = [
 [tool.uv]
 # The repository is not a distributable Python package; uv only manages the environment.
 package = false
-# semgrep pins two things inside open advisories, and only semgrep brings them into the lock:
+# semgrep pins three things inside open advisories, and only semgrep brings them into the lock:
 # - mcp==1.29.0, GHSA-84m7-p3x7-pcfv, fixed in 1.30.0. Only `semgrep mcp` imports it.
 # - the OpenTelemetry family at ~=1.37.0 / ~=0.58b0, CVE-2026-114603 in opentelemetry-api,
 #   fixed in 1.45.1. The family moves together because sdk pins api and the instrumentations
 #   pin semantic-conventions, so it is overridden as one release line.
+# - wcmatch~=8.3, GHSA-53pm-wgxf-c6qf, a polynomial-time ReDoS when a file name is matched against
+#   a pattern with several stars, fixed in 11.2. Unlike the other two this one runs on every scan:
+#   semgrep matches the names of the files it is given through `glob.globmatch` with
+#   GLOBSTAR | DOTGLOB, the one call it makes, and a pull request chooses those names.
 # The Semgrep job installs from this lock and runs the scan on every pull request, which is what
 # shows the overrides do not break it. Remove each once semgrep's own pin passes the fix (#60).
 override-dependencies = [
+  "wcmatch>=11.2,<14",
   "mcp>=1.30.0,<2",
   "opentelemetry-api>=1.45.1,<2",
   "opentelemetry-sdk>=1.45.1,<2",
