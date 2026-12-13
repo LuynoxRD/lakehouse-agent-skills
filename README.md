@@ -13,7 +13,7 @@ Data work runs in one direction. Each stage assumes the one before it happened.
 
 ```
 PROFILE → CLEAN → MODEL → QUERY → VISUALIZE → ASSEMBLE → NARRATE → DISCLOSE
-/profile  /clean  /model   /query   /chart     /dashboard  /insight  /disclose
+/profile  /clean  /curate  /query   /chart     /dashboard  /insight  /disclose
                                                               /redact runs across all of them
 ```
 
@@ -103,7 +103,7 @@ the artefact it leaves behind, so the next stage starts from a file rather than 
 | --- | --- | --- |
 | PROFILE | `/profile` | Profile a dataset before anything is cleaned, charted or claimed about it. |
 | CLEAN | `/clean` | Clean a profiled dataset, recording every rule and the number of rows it touched. |
-| MODEL | `/model` | Decide what one row means and persist the modelled table to columnar storage. |
+| MODEL | `/curate` | Decide what one row means and persist the modelled table to columnar storage. |
 | QUERY | `/query` | Answer a question with SQL over the table that was already persisted. |
 | VISUALIZE | `/chart` | Choose the chart form the data shape allows, then the library the destination needs. |
 | ASSEMBLE | `/dashboard` | Lay out a page by what its panels are and how many of them there are. |

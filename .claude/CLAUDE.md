@@ -27,7 +27,7 @@ assets/            → the plugin icon: the SVG it is drawn from and the PNG the
 
 ```
 PROFILE → CLEAN → MODEL → QUERY → VISUALIZE → ASSEMBLE → NARRATE → DISCLOSE
-/profile  /clean   /model   /query   /chart      /dashboard /insight  /disclose        (+ /redact, cross-cutting)
+/profile  /clean   /curate  /query   /chart      /dashboard /insight  /disclose        (+ /redact, cross-cutting)
 ```
 
 The meta-skill `using-lakehouse-skills` routes a task to the right skill. If a task matches a skill, invoke it and follow it completely; never apply a skill halfway.
