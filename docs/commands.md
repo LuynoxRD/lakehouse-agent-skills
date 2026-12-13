@@ -31,10 +31,14 @@ step by hand is a job nobody wins twice.
 | --- | --- | --- |
 | PROFILE | `/profile` | `docs/data/profile.md` |
 | CLEAN | `/clean` | `docs/data/cleaning-log.md`, `data/clean/` |
-| MODEL | `/model` | `docs/data/model.md`, `data/curated/` |
+| MODEL | `/curate` | `docs/data/model.md`, `data/curated/` |
 | QUERY | `/query` | SQL and its result, with `EXPLAIN` |
 | VISUALIZE | `/chart` | chart specification |
 | ASSEMBLE | `/dashboard` | layout and widgets |
 | NARRATE | `/insight` | insights with sample size and comparison base stated |
 | DISCLOSE | `/disclose` | `docs/data/disclosure.md` |
 | cross-cutting | `/redact` | masked data and a record of what was masked |
+
+The MODEL phase's command is `/curate`, not `/model`: `/model` is Claude Code's model picker, and a
+command in `.claude/commands/` replaces a built-in of the same name in a local session. Before
+naming a command after its phase, check the name against the tool's own command list.
