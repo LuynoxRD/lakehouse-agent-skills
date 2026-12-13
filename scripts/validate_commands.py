@@ -4,7 +4,8 @@
 `commands/<name>.toml` is the source of truth. `.claude/commands/<name>.md` must carry the same
 description in its frontmatter, no other frontmatter key, and the same prompt as its body;
 `.gemini/commands/<name>.toml` must be identical to the source. Every command must invoke at
-least one existing skill.
+least one existing skill, and none may be named like a command Claude Code already has, because a
+command in `.claude/commands/` replaces the built-in of the same name.
 """
 
 from __future__ import annotations
@@ -16,6 +17,7 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from lib import frontmatter
+from lib.builtin_commands import CLAUDE_CODE_COMMANDS
 from lib.repo import Layout, add_root_argument, configure_output, read_checked, read_text
 from lib.report import Report
 from lib.skill_lint import NAME_RE
@@ -140,6 +142,13 @@ def validate(layout: Layout) -> Report:
         if not NAME_RE.match(name):
             report.error(
                 "command/name-format", f"'{name}' must be lowercase-hyphen-separated", source
+            )
+        if name in CLAUDE_CODE_COMMANDS:
+            report.error(
+                "command/reserved-name",
+                f"'{name}' is a command Claude Code already has, and a command with that name "
+                "replaces it in a local session; rename it (the list is lib/builtin_commands.py)",
+                source,
             )
         fields = load_command(source, report)
         if fields is None:
